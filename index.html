@@ -1,0 +1,117 @@
+﻿<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Passaporte Digital</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="topo">
+        <nav class="navegacao" aria-label="Navegação principal">
+            <a class="logo" href="#">Passaporte Digital</a>
+            <a href="#busca">Buscar</a>
+            <a href="#resultado">Resultado</a>
+            <a href="#favoritos">Favoritos</a>
+            <a href="#quiz">Quiz</a>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero" aria-labelledby="titulo-principal">
+            <div class="hero__conteudo">
+                <p class="etiqueta">Guia de países com API</p>
+                <h1 id="titulo-principal">Explore países do mundo em poucos segundos.</h1>
+                <p>
+                    Digite o nome de um país e veja bandeira, capital, continente, população,
+                    moeda, idioma e mapa sem recarregar a página.
+                </p>
+            </div>
+        </section>
+
+        <section id="busca" class="area-busca" aria-labelledby="titulo-busca">
+            <div class="cabecalho-secao">
+                <p class="etiqueta">Consulta online</p>
+                <h2 id="titulo-busca">Qual país você quer conhecer?</h2>
+            </div>
+
+            <form id="formBusca" class="formulario">
+                <label for="campoPais">Nome do país</label>
+                <div class="linha-formulario">
+                    <input
+                        id="campoPais"
+                        type="text"
+                        placeholder="Ex: Brasil, Japão, Canadá"
+                        autocomplete="off"
+                        required
+                    >
+                    <button id="botaoBuscar" class="botao" type="submit">Buscar país</button>
+                </div>
+            </form>
+
+            <div class="sugestoes" aria-label="Sugestões de países">
+                <button type="button" data-country="brazil">Brasil</button>
+                <button type="button" data-country="japan">Japão</button>
+                <button type="button" data-country="canada">Canadá</button>
+                <button type="button" data-country="south africa">África do Sul</button>
+            </div>
+        </section>
+
+        <section id="resultado" class="resultado" aria-live="polite">
+            <article class="estado-inicial">
+                <h2>Seu passaporte aparece aqui</h2>
+                <p>Faça uma busca para carregar dados reais usando uma API gratuita de países.</p>
+            </article>
+        </section>
+
+        <section id="favoritos" class="favoritos" aria-labelledby="titulo-favoritos">
+            <div class="cabecalho-secao">
+                <p class="etiqueta">Lista de viagem</p>
+                <h2 id="titulo-favoritos">Países favoritos</h2>
+            </div>
+
+            <div id="listaFavoritos" class="lista-favoritos">
+                <article class="estado-inicial">
+                    <h3>Nenhum favorito ainda</h3>
+                    <p>Busque um país e clique em adicionar aos favoritos.</p>
+                </article>
+            </div>
+        </section>
+
+        <section id="quiz" class="quiz" aria-labelledby="titulo-quiz">
+            <div class="cabecalho-secao">
+                <p class="etiqueta">Desafio</p>
+                <h2 id="titulo-quiz">Quiz das bandeiras</h2>
+            </div>
+
+            <article class="quiz-card">
+                <div class="quiz-card__midia">
+                    <img id="quizBandeira" src="https://upload.wikimedia.org/wikipedia/commons/8/83/Flag_placeholder.svg" alt="Bandeira do quiz">
+                </div>
+                <div class="quiz-card__conteudo">
+                    <h3>Que país é esse?</h3>
+                    <div class="placar-quiz" aria-label="Placar do quiz">
+                        <span id="quizPontos">Pontos: 0</span>
+                        <span id="quizFase">Fase: Fácil</span>
+                        <span id="quizMeta">Próxima meta: 3 pontos</span>
+                        <span id="quizChances">Chances: 3</span>
+                    </div>
+                    <div id="quizOpcoes" class="quiz-opcoes"></div>
+                    <p id="quizMensagem" class="quiz-mensagem">Carregando desafio...</p>
+                    <button id="botaoNovoQuiz" class="botao botao-secundario" type="button">Nova pergunta</button>
+                </div>
+            </article>
+        </section>
+    </main>
+
+    <footer class="rodape">
+        <p>Deliomar Batista Vieira 2026</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
